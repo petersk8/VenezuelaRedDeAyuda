@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red de Ayuda Terremoto Venezuela - Emergencias y Centros de Acopio</title>
+    <meta name="description" content="Información verificada en tiempo real sobre el terremoto en Venezuela: números de emergencia, hospitales activos, centros de acopio, estado de las vías y puntos de conectividad.">
+    <meta name="keywords" content="terremoto venezuela, ayuda terremoto, numeros de emergencia venezuela, centros de acopio venezuela, hospitales caracas, sismo venezuela 2026">
+    <meta name="robots" content="index, follow, noarchive">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SpecialAnnouncement",
+      "name": "Red de Ayuda y Emergencia Terremoto Venezuela",
+      "description": "Plataforma centralizada con datos de urgencias, vialidad y centros de acopio tras el sismo.",
+      "category": "InfrastructureDisruption",
+      "governmentBenefitsInfo": "https://schema.org/GovernmentService"
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --accent-red: #ff5252;
+            --accent-green: #69f0ae;
+            --border-color: #333;
+            --tab-bg: #2a2a2a;
+            --tab-active: #424242;
+            --btn-bg: #d32f2f;
+            --btn-hover: #b71c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--accent-red);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 10px;
+        }
+
+        .tips {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-red);
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .tips h2 {
+            font-size: 1rem;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+        }
+
+        .tips .tip-section {
+            margin-top: 12px;
+        }
+        
+        .tips .tip-section > strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .tips ul {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .filters {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .filters {
+                flex-direction: row;
+            }
+        }
+
+        select {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .tab-btn {
+            background-color: var(--tab-bg);
+            color: var(--text-color);
+            border: none;
+            padding: 12px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-grow: 1;
+            flex-basis: 0;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--tab-active);
+            border-bottom: 3px solid var(--accent-red);
+        }
+
+        .content-area {
+            display: none;
+        }
+
+        .content-area.active {
+            display: block;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .card .location {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .card .status, .card .transport {
+            font-size: 0.85rem;
+            background-color: #2c2c2c;
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 5px;
+            margin-bottom: 8px;
+        }
+        
+        .card .status { border-left: 2px solid var(--accent-green); }
+        .card .transport { border-left: 2px solid #64b5f6; }
+
+        .btn-call {
+            display: block;
+            text-align: center;
+            background-color: var(--btn-bg);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn-call:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+        }
+
+        .error {
+            color: var(--accent-red);
+            text-align: center;
+            padding: 20px;
+            background: #2a0808;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Red de Ayuda Terremoto Venezuela</h1>
+        
+        <div class="tips">
+            <h2>🚨 TIPS DE SUPERVIVENCIA</h2>
+            
+            <div class="tip-section">
+                <strong>🔋 Energía y Redes</strong>
+                <ul>
+                    <li><strong>Ahorro:</strong> Modo Avión, brillo al mínimo y úsalo solo para avisar que estás bien.</li>
+                    <li><strong>Carga:</strong> Si no hay luz, usa el cargador o puerto USB del coche encendido.</li>
+                    <li><strong>Mensajes:</strong> No llames ni envíes audios (saturan la red). Usa SMS o texto plano.</li>
+                </ul>
+            </div>
+
+            <div class="tip-section">
+                <strong>🚗 Desplazamiento</strong>
+                <ul>
+                    <li><strong>Rutas:</strong> Evita puentes, viaductos o pasos a desnivel por riesgo estructural.</li>
+                    <li><strong>Combustible:</strong> Mantén el tanque lo más lleno posible ante fallos eléctricos en estaciones.</li>
+                    <li><strong>Paso:</strong> Deja las vías principales libres para ambulancias y rescatistas.</li>
+                </ul>
+            </div>
+
+            <div class="tip-section">
+                <strong>💧 Gas y Agua</strong>
+                <ul>
+                    <li><strong>Válvulas:</strong> Cierra la llave general de agua y gas para evitar fugas o explosiones.</li>
+                    <li><strong>Reservas:</strong> Almacena agua limpia en envases cerrados.</li>
+                    <li><strong>Reunión:</strong> Acuerda un punto físico de encuentro con tu familia por si caen las redes.</li>
+                </ul>
+            </div>
+
+            <div class="tip-section" style="margin-top: 15px; text-align: center; background: #2a2a2a; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <strong style="color: var(--accent-green);">🤝 Quien está a tu lado es tu mejor aliado</strong>
+                <p style="margin-top: 5px; color: #ddd;">Mantén la calma y apoya a tu comunidad. La solidaridad salva vidas.</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="stateFilter" aria-label="Filtrar por Estado">
+                <option value="">📍 Todos los Estados</option>
+            </select>
+            <select id="cityFilter" aria-label="Filtrar por Ciudad">
+                <option value="">🏙️ Todas las Ciudades</option>
+            </select>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="urgencias">URGENCIAS</button>
+            <button class="tab-btn" data-tab="acopio">ACOPIO</button>
+            <button class="tab-btn" data-tab="vias">VÍAS</button>
+            <button class="tab-btn" data-tab="redes">REDES</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="loading" class="loading">Cargando información en tiempo real...</div>
+        <div id="error" class="error" style="display:none;"></div>
+
+        <div id="urgencias" class="content-area active"></div>
+        <div id="acopio" class="content-area"></div>
+        <div id="vias" class="content-area"></div>
+        <div id="redes" class="content-area"></div>
+    </main>
+
+    <script>
+        const APPS_SCRIPT_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnTCaVNjnSfEtxeU_uR8OKa0d0eH8_QVdCdQGgqmYRGWX2K1pjqJSacO__KHX2URbAS2Yem5tNJEJ2NbEolA8L93h6c5KdiAJefhpgloopVHJqQX4_TzQXuAYB_e6L635EhylVYxzwpkBeoYIPyjQNscMR9vemxxLuP5kEHWoWlsS7F-GTzvkjb3X_EWsTxThzJ6ZH4V6s_NAR1I0W6ADGuy5kjI8uLxACGNuaKMaRsi-aczWZChQ5idrJBmSmpEWm9_66g6glJIbj5c1KuW-KzOCdYSGA&lib=MyfoHhUoXm0dlQCSjG5baXF8yhXX3WpKK";
+        
+        let allData = [];
+        let filteredData = [];
+
+        const stateFilter = document.getElementById('stateFilter');
+        const cityFilter = document.getElementById('cityFilter');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const contentAreas = document.querySelectorAll('.content-area');
+        
+        async function init() {
+            try {
+                const response = await fetch(APPS_SCRIPT_URL);
+                if (!response.ok) throw new Error("Error HTTP");
+                
+                const rawData = await response.json();
+                
+                // La API real devuelve un objeto con categorías, no un array plano directamente.
+                // Aplanamos el objeto si es necesario.
+                let dataArray = [];
+                if (Array.isArray(rawData)) {
+                    dataArray = rawData;
+                } else if (typeof rawData === 'object' && rawData !== null) {
+                    for (const key in rawData) {
+                        if (Array.isArray(rawData[key])) {
+                            dataArray = dataArray.concat(rawData[key]);
+                        }
+                    }
+                }
+                
+                // Normalizamos las propiedades por si vienen en el formato exacto del form o en el formato simplificado de la API
+                const normalizedData = dataArray.map(item => ({
+                    Tipo: item['Tipo de Información'] || item.tipo || '',
+                    Estado: item.Estado || item.estado || '',
+                    Ciudad: item.Ciudad || item.ciudad || '',
+                    Barrio: item.Barrio || item.barrio || '',
+                    Dirección: item.Dirección || item.direccion || '',
+                    Título: item.Título || item.titulo || '',
+                    Descripción: item.Descripción || item.descripcion || '',
+                    Contacto: item['Contacto / enlace'] || item.contacto || '',
+                    Transporte: item['¿Qué medios de transporte tienen acceso a esta ubicación actualmente?'] || item.acceso_transporte || '',
+                    Estatus: item['Estado operativo actual del sitio'] || item.estatus_sitio || '',
+                    Publicado: item.publicado || item.Publicado
+                }));
+
+                allData = normalizedData.filter(item => {
+                    // NOTA TEMPORAL: Como tu API actualmente no está enviando el campo "publicado", 
+                    // he relajado el filtro para que puedas ver los datos y comprobar que las pestañas funcionan.
+                    // Rechaza si dice explícitamente "no", de lo contrario lo permite.
+                    if (item.Publicado && String(item.Publicado).trim().toLowerCase() === "no") {
+                        return false;
+                    }
+                    return true;
+                });
+
+                filteredData = [...allData];
+                
+                document.getElementById('loading').style.display = 'none';
+                
+                populateStateDropdown();
+                renderAllTabs();
+                
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loading').style.display = 'none';
+                const errorEl = document.getElementById('error');
+                errorEl.style.display = 'block';
+                errorEl.textContent = "Error al conectar con los datos. Revisa tu conexión e intenta de nuevo. Detalle: " + err.message;
+            }
+        }
+
+        function populateStateDropdown() {
+            const states = [...new Set(allData.map(item => item.Estado).filter(s => s && s.trim() !== ''))].sort();
+            stateFilter.innerHTML = '<option value="">📍 Todos los Estados</option>';
+            states.forEach(state => {
+                const option = document.createElement('option');
+                option.value = state;
+                option.textContent = state;
+                stateFilter.appendChild(option);
+            });
+        }
+
+        function populateCityDropdown(selectedState) {
+            cityFilter.innerHTML = '<option value="">🏙️ Todas las Ciudades</option>';
+            if (!selectedState) return;
+
+            const cities = [...new Set(allData
+                .filter(item => item.Estado === selectedState)
+                .map(item => item.Ciudad)
+                .filter(c => c && c.trim() !== ''))].sort();
+
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                cityFilter.appendChild(option);
+            });
+        }
+
+        stateFilter.addEventListener('change', (e) => {
+            const state = e.target.value;
+            populateCityDropdown(state);
+            cityFilter.value = "";
+            applyFilters();
+        });
+
+        cityFilter.addEventListener('change', () => {
+            applyFilters();
+        });
+
+        function applyFilters() {
+            const state = stateFilter.value;
+            const city = cityFilter.value;
+
+            filteredData = allData.filter(item => {
+                const matchState = state ? item.Estado === state : true;
+                const matchCity = city ? item.Ciudad === city : true;
+                return matchState && matchCity;
+            });
+
+            renderAllTabs();
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                contentAreas.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        function renderAllTabs() {
+            const urgenciasData = [];
+            const acopioData = [];
+            const viasData = [];
+            const redesData = [];
+
+            filteredData.forEach(item => {
+                const type = (item.Tipo || '').toLowerCase();
+                if (type.includes('urgencias') || type.includes('emergencias')) {
+                    urgenciasData.push(item);
+                } else if (type.includes('acopio')) {
+                    acopioData.push(item);
+                } else if (type.includes('vias') || type.includes('vías') || type.includes('transporte')) {
+                    viasData.push(item);
+                } else if (type.includes('conectividad') || type.includes('energía') || type.includes('energia') || type.includes('redes')) {
+                    redesData.push(item);
+                } else {
+                    urgenciasData.push(item);
+                }
+            });
+
+            renderContainer('urgencias', urgenciasData);
+            renderContainer('acopio', acopioData);
+            renderContainer('vias', viasData);
+            renderContainer('redes', redesData);
+        }
+
+        function renderContainer(containerId, data) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            if (data.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">No hay reportes aprobados para esta categoría bajo los filtros seleccionados.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                let html = `<h3>${escapeHTML(item.Título || 'Sin Título')}</h3>`;
+                
+                if (item.Descripción) {
+                    html += `<p>${escapeHTML(item.Descripción)}</p>`;
+                }
+
+                const locParts = [];
+                if (item.Estado) locParts.push(`Estado: ${item.Estado}`);
+                if (item.Ciudad) locParts.push(`Ciudad: ${item.Ciudad}`);
+                if (item.Barrio) locParts.push(`Barrio: ${item.Barrio}`);
+                if (item.Dirección) locParts.push(`Dirección: ${item.Dirección}`);
+                
+                if (locParts.length > 0) {
+                    html += `<div class="location">📍 ${escapeHTML(locParts.join(' | '))}</div>`;
+                }
+
+                const transport = item.Transporte;
+                const status = item.Estatus;
+
+                if (transport) {
+                    html += `<div class="transport">🚗 Acceso de Transporte: ${escapeHTML(transport)}</div>`;
+                }
+                if (status) {
+                    html += `<div class="status">⚙️ Estatus del Sitio: ${escapeHTML(status)}</div>`;
+                }
+
+                const contact = item.Contacto;
+                if (contact) {
+                    const cleanPhone = String(contact).replace(/[^0-9+]/g, '');
+                    if (cleanPhone.length >= 7) {
+                        html += `<a href="tel:${cleanPhone}" class="btn-call">📞 Llamar</a>`;
+                    } else if (String(contact).startsWith('http')) {
+                        html += `<a href="${escapeHTML(contact)}" target="_blank" rel="noopener noreferrer" class="btn-call">🔗 Abrir Enlace</a>`;
+                    } else {
+                        html += `<p style="margin-top:10px; padding: 10px; background: #2c2c2c; border-radius: 4px; font-weight:bold;">📞 Contacto: ${escapeHTML(contact)}</p>`;
+                    }
+                }
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        init();
+    </script>
+</body>
+</html>
