@@ -500,7 +500,10 @@
                 if (contact) {
                     const cleanPhone = String(contact).replace(/[^0-9+]/g, '');
                     if (cleanPhone.length >= 7) {
-                        html += `<a href="tel:${cleanPhone}" class="btn-call">📞 Llamar</a>`;
+                        html += `<div style="margin-top:15px; padding: 12px; background: #242424; border-radius: 6px; text-align: center; border: 1px solid #333;">
+                                    <p style="font-size:1.15rem; font-weight:bold; margin-bottom:8px; color: #fff; user-select: all;">📞 ${escapeHTML(contact)}</p>
+                                    <a href="tel:${cleanPhone}" class="btn-call" style="margin-top:0;">Llamar</a>
+                                 </div>`;
                     } else if (String(contact).startsWith('http')) {
                         html += `<a href="${escapeHTML(contact)}" target="_blank" rel="noopener noreferrer" class="btn-call">🔗 Abrir Enlace</a>`;
                     } else {
