@@ -357,6 +357,7 @@
                 document.getElementById('loading').style.display = 'none';
                 
                 populateStateDropdown();
+                populateCityDropdown('');
                 renderAllTabs();
                 
             } catch (err) {
@@ -381,10 +382,10 @@
 
         function populateCityDropdown(selectedState) {
             cityFilter.innerHTML = '<option value="">🏙️ Todas las Ciudades</option>';
-            if (!selectedState) return;
+            
+            const dataToUse = selectedState ? allData.filter(item => item.Estado === selectedState) : allData;
 
-            const cities = [...new Set(allData
-                .filter(item => item.Estado === selectedState)
+            const cities = [...new Set(dataToUse
                 .map(item => item.Ciudad)
                 .filter(c => c && c.trim() !== ''))].sort();
 
